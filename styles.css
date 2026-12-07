@@ -39,6 +39,11 @@ p{margin:0 0 1rem}
 .video .label,.video p{color:#e4d3f2}
 .stack{display:grid;gap:.45rem;margin:.15rem 0 1rem}
 pre{overflow:auto;padding:1rem;background:#251136;color:white;border-radius:.4rem;font-size:.9rem}
+.code-examples details{border-top:1px solid var(--line);padding:.7rem 0}
+.code-examples details:last-child{border-bottom:1px solid var(--line)}
+.code-examples summary{color:var(--plum);font-weight:700;cursor:pointer}
+.code-examples details p:first-of-type{margin-top:.6rem}
+.snippet-source{font-size:.875rem;color:var(--muted);overflow-wrap:anywhere}
 .documents{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem 2rem}
 .documents li{padding:.55rem 0;border-bottom:1px solid var(--line);font-weight:650}
 .setup{padding-left:1.3rem}

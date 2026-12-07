@@ -84,6 +84,77 @@
           <pre><code>if (facilityId.HasValue)
     query = query.Where(survey =&gt;
         survey.FacilityId == facilityId);</code></pre>
+          <div class="code-examples">
+          <details>
+            <summary>Customer search</summary>
+            <p>Filters the customer list when a search term is entered, without changing any records.</p>
+            <p class="snippet-source"><code>Controllers/CustomersController.cs</code></p>
+            <pre><code>if (!string.IsNullOrWhiteSpace(searchTerm))
+{
+    searchTerm = searchTerm.Trim();
+
+    customerQuery = customerQuery.Where(customer =&gt;
+        customer.CustomerName.Contains(searchTerm)
+        || (customer.Industry != null
+            &amp;&amp; customer.Industry.Contains(searchTerm))
+        || (customer.ContactName != null
+            &amp;&amp; customer.ContactName.Contains(searchTerm))
+        || (customer.ContactEmail != null
+            &amp;&amp; customer.ContactEmail.Contains(searchTerm)));
+}</code></pre>
+          </details>
+          <details>
+            <summary>Finding photo validation</summary>
+            <p>Checks the file size and image type before saving the photo locally.</p>
+            <p class="snippet-source"><code>Controllers/FindingsController.cs</code></p>
+            <pre><code>if (photo is not null)
+{
+    extension = Path.GetExtension(photo.FileName).ToLowerInvariant();
+    if (extension == ".jpeg")
+        extension = ".jpg";
+    if (photo.Length &gt; 5 * 1024 * 1024 || !await IsPhotoAsync(photo, extension))
+        ModelState.AddModelError(nameof(photo), "Choose a JPG or PNG image no larger than 5 MB.");
+}</code></pre>
+          </details>
+          <details>
+            <summary>Profile editing</summary>
+            <p>Uses the signed-in user’s ID to find their account instead of reading an ID from the form.</p>
+            <p class="snippet-source"><code>Controllers/AccountController.cs</code></p>
+            <pre><code>private Task&lt;User?&gt; FindCurrentUserAsync()
+{
+    // Get the account ID from the login session, not from the form.
+    return int.TryParse(User.FindFirstValue(ClaimTypes.NameIdentifier), out var id)
+        ? db.Users.SingleOrDefaultAsync(user =&gt; user.UserId == id &amp;&amp; user.IsActive)
+        : Task.FromResult&lt;User?&gt;(null);
+}</code></pre>
+          </details>
+          <details>
+            <summary>Audit logging</summary>
+            <p>Commits the record change and audit entry together so they succeed or fail as a pair.</p>
+            <p class="snippet-source"><code>Services/AuditService.cs</code></p>
+            <pre><code>await using var transaction = await db.Database.BeginTransactionAsync();
+await db.SaveChangesAsync();
+db.AuditLogs.Add(new AuditLog
+{
+    Action = action,
+    EntityName = entityName,
+    EntityId = entityId(),
+    Username = username
+});
+await db.SaveChangesAsync();
+await transaction.CommitAsync();</code></pre>
+          </details>
+          <details>
+            <summary>Database relationships</summary>
+            <p>Links each facility to a customer and prevents deleting a customer that still has facilities.</p>
+            <p class="snippet-source"><code>Data/ApplicationDbContext.cs</code></p>
+            <pre><code>builder.Entity&lt;Customer&gt;()
+    .HasMany(customer =&gt; customer.Facilities)
+    .WithOne(facility =&gt; facility.Customer)
+    .HasForeignKey(facility =&gt; facility.CustomerId)
+    .OnDelete(DeleteBehavior.Restrict);</code></pre>
+          </details>
+          </div>
         </div>
       </div>
     </section>
