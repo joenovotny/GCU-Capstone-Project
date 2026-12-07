@@ -80,11 +80,16 @@
           <p>Role-based access controls administrative functions. Finding photos stay on the host computer, and key record changes are logged.</p>
         </div>
         <div><h3>Implementation approach</h3><p>I started with user stories and a relational data model, then built the core inspection workflow in stages. Later iterations added photo uploads, report filters, profile editing, and audit logging.</p>
-          <h3>Code example: Facility filter</h3><p>When a facility is selected, the report adds that condition to the survey query. The filtered query also drives the summary counts.</p>
-          <pre><code>if (facilityId.HasValue)
+          <h3>Code examples</h3>
+          <div class="code-examples">
+          <details>
+            <summary>Report filtering</summary>
+            <p>When a facility is selected, the report adds that condition to the survey query. The filtered query also drives the summary counts.</p>
+            <p class="snippet-source"><code>Controllers/ReportsController.cs</code></p>
+            <pre><code>if (facilityId.HasValue)
     query = query.Where(survey =&gt;
         survey.FacilityId == facilityId);</code></pre>
-          <div class="code-examples">
+          </details>
           <details>
             <summary>Customer search</summary>
             <p>Filters the customer list when a search term is entered, without changing any records.</p>
