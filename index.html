@@ -165,8 +165,8 @@ await transaction.CommitAsync();</code></pre>
     </section>
     <section class="wrap section entity-model" id="entity-model">
       <h2>Entity Model Diagram</h2>
-      <p>Each arrow points from one record to its many related records.</p>
-      <img src="images/entity-model.svg" width="510" height="470" alt="A customer has many facilities. Facilities have assets and surveys. Users have surveys. Both assets and surveys have findings. Findings have recommendations.">
+      <p>Double bars mean exactly one. A circle and crow’s foot mean zero or many. PK marks a primary key; FK marks a foreign key.</p>
+      <a href="images/entity-model.svg"><img src="images/entity-model.svg" width="620" height="770" alt="Crow’s-foot ERD: each facility belongs to one customer, each asset belongs to one facility, each survey belongs to one facility and one user, each finding belongs to one survey and one asset, and each recommendation belongs to one finding. Each parent can have zero or many related records. AuditLog has no foreign-key relationship."></a>
       <p>A finding links a survey to an asset. Audit logs are stored separately.</p>
     </section>
     <section class="band" id="documents">

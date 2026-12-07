@@ -1,26 +1,54 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 510 470">
-  <title>Entity model</title>
-  <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#704294"/></marker></defs>
-  <rect width="510" height="470" rx="14" fill="#f5f0fa"/>
-  <g fill="none" stroke="#704294" stroke-width="2" marker-end="url(#arrow)">
-    <path d="M200 62V110"/><path d="M200 156V180H90V210"/><path d="M200 156V180H310V210"/>
-    <path d="M420 156V189H352V210"/><path d="M90 256V281H168V310"/><path d="M310 256V281H232V310"/>
-    <path d="M200 356V410"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 770">
+  <title>Entity relationship diagram with crow’s-foot cardinality</title>
+  <rect width="620" height="770" rx="14" fill="#f5f0fa"/>
+  <g fill="none" stroke="#704294" stroke-width="2">
+    <path d="M255 73 L255 126 M261 78L249 78 M261 83L249 83 M255 134L255 150 M248 150L255 134L262 150"/><circle cx="255" cy="126" r="4" fill="#f5f0fa"/>
+    <path d="M220 229 L220 268 L110 268 L110 286 M226 234L214 234 M226 239L214 239 M110 294L110 310 M103 310L110 294L117 310"/><circle cx="110" cy="286" r="4" fill="#f5f0fa"/>
+    <path d="M290 229 L290 268 L392 268 L392 286 M296 234L284 234 M296 239L284 239 M392 294L392 310 M385 310L392 294L399 310"/><circle cx="392" cy="286" r="4" fill="#f5f0fa"/>
+    <path d="M495 208 L495 286 M501 213L489 213 M501 218L489 218 M495 294L495 310 M488 310L495 294L502 310"/><circle cx="495" cy="286" r="4" fill="#f5f0fa"/>
+    <path d="M110 389 L110 449 L220 449 L220 471 M116 394L104 394 M116 399L104 399 M220 479L220 495 M213 495L220 479L227 495"/><circle cx="220" cy="471" r="4" fill="#f5f0fa"/>
+    <path d="M425 410 L425 449 L290 449 L290 471 M431 415L419 415 M431 420L419 420 M290 479L290 495 M283 495L290 479L297 495"/><circle cx="290" cy="471" r="4" fill="#f5f0fa"/>
+    <path d="M255 595 L255 651 M261 600L249 600 M261 605L249 605 M255 659L255 675 M248 675L255 659L262 675"/><circle cx="255" cy="651" r="4" fill="#f5f0fa"/>
   </g>
-  <g font-family="system-ui, sans-serif" font-size="18" font-weight="650" text-anchor="middle">
-    <rect x="125" y="16" width="150" height="46" rx="8" fill="#fff" stroke="#704294"/>
-    <text x="200" y="45" fill="#351657">Customer</text>
-    <rect x="125" y="110" width="150" height="46" rx="8" fill="#fff" stroke="#704294"/>
-    <text x="200" y="139" fill="#351657">Facility</text>
-    <rect x="15" y="210" width="150" height="46" rx="8" fill="#fff" stroke="#704294"/>
-    <text x="90" y="239" fill="#351657">Asset</text>
-    <rect x="235" y="210" width="150" height="46" rx="8" fill="#fff" stroke="#704294"/>
-    <text x="310" y="239" fill="#351657">Survey</text>
-    <rect x="345" y="110" width="150" height="46" rx="8" fill="#fff" stroke="#704294"/>
-    <text x="420" y="139" fill="#351657">User</text>
-    <rect x="125" y="310" width="150" height="46" rx="8" fill="#351657" stroke="#704294"/>
-    <text x="200" y="339" fill="#fff">Finding</text>
-    <rect x="125" y="410" width="150" height="46" rx="8" fill="#fff" stroke="#704294"/>
-    <text x="200" y="439" fill="#351657">Recommendation</text>
+  <g font-family="system-ui, sans-serif" fill="#351657">
+    <rect x="170" y="15" width="170" height="58" rx="6" fill="#fff" stroke="#704294"/>
+    <rect x="170" y="15" width="170" height="30" rx="6" fill="#351657"/>
+    <text x="180" y="35" font-size="15" font-weight="700" fill="#fff">Customer</text>
+    <text x="180" y="63" font-size="12" font-family="monospace">PK  CustomerId</text>
+    <rect x="170" y="150" width="170" height="79" rx="6" fill="#fff" stroke="#704294"/>
+    <rect x="170" y="150" width="170" height="30" rx="6" fill="#351657"/>
+    <text x="180" y="170" font-size="15" font-weight="700" fill="#fff">Facility</text>
+    <text x="180" y="198" font-size="12" font-family="monospace">PK  FacilityId</text>
+    <text x="180" y="219" font-size="12" font-family="monospace">FK  CustomerId</text>
+    <rect x="25" y="310" width="170" height="79" rx="6" fill="#fff" stroke="#704294"/>
+    <rect x="25" y="310" width="170" height="30" rx="6" fill="#351657"/>
+    <text x="35" y="330" font-size="15" font-weight="700" fill="#fff">Asset</text>
+    <text x="35" y="358" font-size="12" font-family="monospace">PK  AssetId</text>
+    <text x="35" y="379" font-size="12" font-family="monospace">FK  FacilityId</text>
+    <rect x="340" y="310" width="170" height="100" rx="6" fill="#fff" stroke="#704294"/>
+    <rect x="340" y="310" width="170" height="30" rx="6" fill="#351657"/>
+    <text x="350" y="330" font-size="15" font-weight="700" fill="#fff">Survey</text>
+    <text x="350" y="358" font-size="12" font-family="monospace">PK  SurveyId</text>
+    <text x="350" y="379" font-size="12" font-family="monospace">FK  FacilityId</text>
+    <text x="350" y="400" font-size="12" font-family="monospace">FK  UserId</text>
+    <rect x="410" y="150" width="170" height="58" rx="6" fill="#fff" stroke="#704294"/>
+    <rect x="410" y="150" width="170" height="30" rx="6" fill="#351657"/>
+    <text x="420" y="170" font-size="15" font-weight="700" fill="#fff">User</text>
+    <text x="420" y="198" font-size="12" font-family="monospace">PK  UserId</text>
+    <rect x="170" y="495" width="170" height="100" rx="6" fill="#fff" stroke="#704294"/>
+    <rect x="170" y="495" width="170" height="30" rx="6" fill="#351657"/>
+    <text x="180" y="515" font-size="15" font-weight="700" fill="#fff">Finding</text>
+    <text x="180" y="543" font-size="12" font-family="monospace">PK  FindingId</text>
+    <text x="180" y="564" font-size="12" font-family="monospace">FK  SurveyId</text>
+    <text x="180" y="585" font-size="12" font-family="monospace">FK  AssetId</text>
+    <rect x="170" y="675" width="170" height="79" rx="6" fill="#fff" stroke="#704294"/>
+    <rect x="170" y="675" width="170" height="30" rx="6" fill="#351657"/>
+    <text x="180" y="695" font-size="15" font-weight="700" fill="#fff">Recommendation</text>
+    <text x="180" y="723" font-size="12" font-family="monospace">PK  RecommendationId</text>
+    <text x="180" y="744" font-size="12" font-family="monospace">FK  FindingId</text>
+    <rect x="425" y="495" width="170" height="58" rx="6" fill="#fff" stroke="#704294"/>
+    <rect x="425" y="495" width="170" height="30" rx="6" fill="#351657"/>
+    <text x="435" y="515" font-size="15" font-weight="700" fill="#fff">AuditLog</text>
+    <text x="435" y="543" font-size="12" font-family="monospace">PK  AuditLogId</text>
   </g>
 </svg>
