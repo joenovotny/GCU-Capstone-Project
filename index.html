@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Joe Novotny's GCU senior capstone: a web application for equipment inspections and maintenance follow-up.">
+  <title>Reliability Survey Management System - Joe Novotny</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <nav class="wrap" aria-label="Main navigation">
+      <a class="brand" href="#main">RSMS <span>Capstone Portfolio</span></a>
+      <a href="#workflow">Workflow</a><a href="#demo">Demo</a>
+      <a href="#design">Design</a><a href="#documents">Documents</a><a href="#run">Setup</a>
+    </nav>
+  </header>
+  <main id="main">
+    <section class="hero">
+      <div class="wrap">
+        <p class="label">Grand Canyon University - CST-452</p>
+        <h1>Reliability Survey<br>Management System</h1>
+        <p class="lead">From equipment inspection to maintenance follow-up. A web application that connects equipment records, survey findings, and recommendations so teams can see what needs attention.</p>
+        <p class="author">Joe Novotny - Senior Capstone Project</p>
+        <div class="actions"><a class="button primary" href="#demo">View demo section</a><a class="button" href="#documents">Browse project documents</a></div>
+      </div>
+    </section>
+    <section class="wrap section" id="workflow">
+      <p class="label">Application workflow</p>
+      <h2>Follow a finding from inspection to action</h2>
+      <p>When inspection notes and follow-up actions live in separate files, it can be hard to tell which asset needs attention. This system keeps the records linked.</p>
+      <ol class="workflow">
+        <li><strong>Customer &amp; facility</strong><span>Locate the inspection site.</span></li>
+        <li><strong>Equipment</strong><span>Select the asset being inspected.</span></li>
+        <li><strong>Survey</strong><span>Record the inspection date and scope.</span></li>
+        <li><strong>Finding</strong><span>Capture the observation, severity, and optional photo.</span></li>
+        <li><strong>Recommendation</strong><span>Log an action and track its status.</span></li>
+      </ol>
+      <div class="screens">
+        <figure>
+          <h3>Dashboard</h3>
+          <a href="images/dashboard.png" target="_blank" rel="noopener" aria-label="Open dashboard screenshot full-size in a new tab">
+            <img src="images/dashboard.png" width="1325" height="610" loading="lazy" alt="Dashboard with record totals and a list of recent surveys">
+          </a>
+          <figcaption>See record totals and recent surveys at a glance.</figcaption>
+        </figure>
+        <figure class="featured-screen">
+          <h3>Edit Finding</h3>
+          <a href="images/edit-finding.png" target="_blank" rel="noopener" aria-label="Open Edit Finding screenshot full-size in a new tab">
+            <img src="images/edit-finding.png" width="1330" height="812" loading="lazy" alt="Edit Finding form showing a broken chain on a punch machine, marked high severity with an attached photo">
+          </a>
+          <figcaption>Document an equipment issue, assign its severity, and attach a photo.</figcaption>
+        </figure>
+        <figure>
+          <h3>Reports</h3>
+          <a href="images/reports.png" target="_blank" rel="noopener" aria-label="Open Reports screenshot full-size in a new tab">
+            <img src="images/reports.png" width="1340" height="803" loading="lazy" alt="Reports page with customer, facility, and date filters above finding and recommendation summaries">
+          </a>
+          <figcaption>Review survey results and summary counts, with filters for customer, facility, and date.</figcaption>
+        </figure>
+      </div>
+    </section>
+    <section class="band" id="demo">
+      <div class="wrap section split">
+        <div><p class="label">Application demonstration</p><h2>See the workflow in action</h2>
+          <p>The final walkthrough will show the dashboard, an equipment finding, a maintenance recommendation, and filtered survey reports.</p></div>
+        <div class="video"><p class="label">Demo video</p><h3>Final demo coming soon</h3><p>The recording will play here once it’s available.</p></div>
+      </div>
+    </section>
+    <section class="wrap section" id="design">
+      <p class="label">Technical design</p><h2>How the application fits together</h2>
+      <div class="split">
+        <div>
+          <ol class="stack" aria-label="Application architecture">
+            <li><strong>Browser interface</strong><span>Razor views and Bootstrap</span></li>
+            <li><strong>Application logic</strong><span>C# and ASP.NET Core MVC</span></li>
+            <li><strong>Data access</strong><span>Entity Framework Core and MySQL</span></li>
+          </ol>
+          <p>Role-based access controls administrative functions. Finding photos stay on the host computer, and key record changes are logged.</p>
+        </div>
+        <div><h3>Implementation approach</h3><p>I started with user stories and a relational data model, then built the core inspection workflow in stages. Later iterations added photo uploads, report filters, profile editing, and audit logging.</p>
+          <h3>Code example: Facility filter</h3><p>When a facility is selected, the report adds that condition to the survey query. The filtered query also drives the summary counts.</p>
+          <pre><code>if (facilityId.HasValue)
+    query = query.Where(survey =&gt;
+        survey.FacilityId == facilityId);</code></pre>
+        </div>
+      </div>
+    </section>
+    <section class="band" id="documents">
+      <div class="wrap section">
+        <p class="label">Project collateral</p><h2>Project documents</h2>
+        <p>Downloads will be added after the final files are reviewed for public sharing.</p>
+        <ul class="documents">
+          <li>Project Proposal</li><li>Requirements Analysis</li><li>Final Architectural Plan</li>
+          <li>Coding and Testing Report</li><li>Requirements Traceability Matrix</li>
+          <li>Test Case Workbook</li><li>Showcase Poster</li>
+        </ul>
+      </div>
+    </section>
+    <section class="wrap section" id="run">
+      <p class="label">Local setup</p><h2>How to run the application</h2>
+      <p>This portfolio is a showcase, not a live copy of the application. To run the project locally, use the application source, the .NET 9 SDK, and a MySQL server.</p>
+      <ol class="setup">
+        <li>Start MySQL. The project was developed with MAMP on port <code>8889</code>.</li>
+        <li>Configure the application’s <code>DefaultConnection</code> for your local database.</li>
+        <li>From the application project directory, run <code>dotnet run</code> and open the URL printed in the terminal. The app initializes the database on startup.</li>
+      </ol>
+    </section>
+  </main>
+  <footer><div class="wrap">Joe Novotny - Grand Canyon University Senior Capstone</div></footer>
+</body>
+</html>
