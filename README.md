@@ -18,14 +18,3 @@ You'll need the .NET 9 SDK, MySQL (MAMP was used for development), and access to
 4. Open the URL printed after `Now listening on:` (normally `http://localhost:5162`). The app initializes the database on startup and seeds demo accounts if the user table is empty.
 
 If VS Code's integrated terminal reports a C# Dev Kit build error, try the same steps in the Mac Terminal app. Keep MySQL and the application running while you use the site.
-
-## Preview and update the portfolio
-
-Open `index.html` in a browser for a local preview. No installation or build step is needed. Push portfolio changes to `main` to trigger a Cloudflare Pages deployment.
-
-Before publishing more project materials:
-
-- Replace the demo placeholder with the final video player and a direct watch link.
-- Review the final documents for public sharing, then copy approved files into a `documents/` folder and link them.
-- Review the included screenshots for public sharing, then add the architecture and database diagrams.
-- Check the video, downloads, and navigation in a signed-out browser after publication.
