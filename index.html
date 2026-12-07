@@ -165,14 +165,8 @@ await transaction.CommitAsync();</code></pre>
     </section>
     <section class="wrap section entity-model" id="entity-model">
       <h2>Entity Model Diagram</h2>
-      <p>Each line runs from one record to many related records.</p>
-      <pre aria-label="Entity relationships"><code>Customer ──&gt; Facility
-Facility ──&gt; Asset
-Facility ──&gt; Survey
-User ──────&gt; Survey
-Survey ────&gt; Finding
-Asset ─────&gt; Finding
-Finding ───&gt; Recommendation</code></pre>
+      <p>Each arrow points from one record to its many related records.</p>
+      <img src="images/entity-model.svg" width="510" height="470" alt="A customer has many facilities. Facilities have assets and surveys. Users have surveys. Both assets and surveys have findings. Findings have recommendations.">
       <p>A finding links a survey to an asset. Audit logs are stored separately.</p>
     </section>
     <section class="band" id="documents">

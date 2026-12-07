@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 510 470">
+  <title>Entity model</title>
+  <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#704294"/></marker></defs>
+  <rect width="510" height="470" rx="14" fill="#f5f0fa"/>
+  <g fill="none" stroke="#704294" stroke-width="2" marker-end="url(#arrow)">
+    <path d="M200 62V110"/><path d="M200 156V180H90V210"/><path d="M200 156V180H310V210"/>
+    <path d="M420 156V189H352V210"/><path d="M90 256V281H168V310"/><path d="M310 256V281H232V310"/>
+    <path d="M200 356V410"/>
+  </g>
+  <g font-family="system-ui, sans-serif" font-size="18" font-weight="650" text-anchor="middle">
+    <rect x="125" y="16" width="150" height="46" rx="8" fill="#fff" stroke="#704294"/>
+    <text x="200" y="45" fill="#351657">Customer</text>
+    <rect x="125" y="110" width="150" height="46" rx="8" fill="#fff" stroke="#704294"/>
+    <text x="200" y="139" fill="#351657">Facility</text>
+    <rect x="15" y="210" width="150" height="46" rx="8" fill="#fff" stroke="#704294"/>
+    <text x="90" y="239" fill="#351657">Asset</text>
+    <rect x="235" y="210" width="150" height="46" rx="8" fill="#fff" stroke="#704294"/>
+    <text x="310" y="239" fill="#351657">Survey</text>
+    <rect x="345" y="110" width="150" height="46" rx="8" fill="#fff" stroke="#704294"/>
+    <text x="420" y="139" fill="#351657">User</text>
+    <rect x="125" y="310" width="150" height="46" rx="8" fill="#351657" stroke="#704294"/>
+    <text x="200" y="339" fill="#fff">Finding</text>
+    <rect x="125" y="410" width="150" height="46" rx="8" fill="#fff" stroke="#704294"/>
+    <text x="200" y="439" fill="#351657">Recommendation</text>
+  </g>
+</svg>
