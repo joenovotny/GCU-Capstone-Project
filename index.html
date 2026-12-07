@@ -165,9 +165,9 @@ await transaction.CommitAsync();</code></pre>
     </section>
     <section class="wrap section entity-model" id="entity-model">
       <h2>Entity Model Diagram</h2>
-      <p>Double bars mean exactly one. A circle and crow’s foot mean zero or many. PK marks a primary key; FK marks a foreign key.</p>
-      <a href="images/entity-model.svg"><img src="images/entity-model.svg" width="620" height="770" alt="Crow’s-foot ERD: each facility belongs to one customer, each asset belongs to one facility, each survey belongs to one facility and one user, each finding belongs to one survey and one asset, and each recommendation belongs to one finding. Each parent can have zero or many related records. AuditLog has no foreign-key relationship."></a>
-      <p>A finding links a survey to an asset. Audit logs are stored separately.</p>
+      <p>This diagram comes from the final architectural plan. PK marks a primary key; FK marks a foreign key.</p>
+      <a href="images/architecture-entity-model.png" aria-label="Open the architectural plan entity model at full size"><img src="images/architecture-entity-model.png" width="886" height="248" alt="Entity model from the architectural plan showing how users create surveys and how customers, facilities, assets, surveys, findings, and recommendations are related."></a>
+      <p>A finding links a survey to an asset. The application also stores audit logs, which are not shown in this diagram.</p>
     </section>
     <section class="band" id="documents">
       <div class="wrap section">

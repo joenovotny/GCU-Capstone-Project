@@ -35,7 +35,7 @@ p{margin:0 0 1rem}
 .screens a:hover{border-color:var(--accent)}
 .screens img{display:block;width:100%;height:auto}
 .screens figcaption{margin-top:.55rem;color:var(--muted)}
-.entity-model img{display:block;width:min(100%,32rem);height:auto;margin:1rem 0}
+.entity-model img{display:block;width:min(100%,886px);height:auto;margin:1rem 0}
 .video{display:grid;align-content:center;min-height:15rem;text-align:center;background:#251136;color:white;border-radius:.65rem;padding:1.5rem}
 .video .label,.video p{color:#e4d3f2}
 .stack{display:grid;gap:.45rem;margin:.15rem 0 1rem}
